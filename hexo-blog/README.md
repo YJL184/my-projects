@@ -107,6 +107,14 @@ A: 缺渲染器，`pnpm add hexo-renderer-pug hexo-renderer-stylus`。
 **Q: `hexo deploy` 报 `Permission denied (publickey)`？**
 A: `deploy.repo` 用的是作者本机的 SSH 别名，且对应一把仓库级 deploy key。复刻时改成 `git@github.com:你的用户名/你的用户名.github.io.git`，或在仓库 Settings → Deploy keys 里配自己的公钥并勾选 **Allow write access**。
 
+## 🔧 维护说明
+
+本目录是从本地博客仓库同步来的镜像，由博客仓库根目录的 `sync-to-projects.ps1` 生成：
+
+- **受管文件**（配置文件、`scripts/`、`source/`、`scaffolds/`）每次同步整体覆盖，不要直接改这里
+- **非受管资产**（`README.md`、`LICENSE`、`docs/`）只存在于本仓库，同步时原样保留
+
+改内容 → 改博客仓库再同步；改文档 → 直接改这里。
 ## 📄 License
 
 [MIT](LICENSE) © 2026 YJL184
