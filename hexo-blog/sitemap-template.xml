@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  自定义 sitemap 模板（hexo-generator-sitemap 的官方扩展点）
+  与插件内置模板的差异：
+    1. 去掉写死的站点根条目 —— 首页现在是 source/index.md 这个页面，已由 posts 循环输出，
+       内置模板再输出一次会造成站点根条目重复。
+    2. 补上 /posts/ —— 文章列表由 index_generator 生成，不属于 posts/pages 集合，
+       内置模板收不到它。
+  可用变量：posts（文章+页面）、tags、categories、config、sNow
+  可用过滤器：uriencode、formatDate
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {% for post in posts %}
+  <url>
+    <loc>{{ post.permalink | uriencode }}</loc>
+    {% if post.updated %}
+    <lastmod>{{ post.updated | formatDate }}</lastmod>
+    {% elif post.date %}
+    <lastmod>{{ post.date | formatDate }}</lastmod>
+    {% endif %}
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  {% endfor %}
+
+  <url>
+    <loc>{{ (config.url + '/posts/') | uriencode }}</loc>
+    <lastmod>{{ sNow | formatDate }}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  {% for tag in tags %}
+  <url>
+    <loc>{{ tag.permalink | uriencode }}</loc>
+    <lastmod>{{ sNow | formatDate }}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  {% endfor %}
+
+  {% for cat in categories %}
+  <url>
+    <loc>{{ cat.permalink | uriencode }}</loc>
+    <lastmod>{{ sNow | formatDate }}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  {% endfor %}
+</urlset>

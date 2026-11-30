@@ -1,0 +1,738 @@
+# ===========================================================================
+# Butterfly 5.7.2 站点级主题配置
+# 位置：站点根目录（主题以 npm 包安装，配置放这里即可，不需要 themes/ 目录）
+# 说明：本文件由主题官方配置全量复制后按需修改，键名与 5.7.2 保持一致。
+# ===========================================================================
+
+# ---------------- 导航 ----------------
+nav:
+  logo:
+  display_title: true
+  display_post_title: true
+  # 固定顶栏：滚动时导航常驻，长文阅读时方便返回
+  fixed: true
+
+menu:
+  首页: / || fas fa-home
+  文章: /posts/ || fas fa-feather-alt
+  归档: /archives/ || fas fa-archive
+  标签: /tags/ || fas fa-tags
+
+# ---------------- 代码块 ----------------
+code_blocks:
+  # darker：深色代码块在明/暗两种模式下都清晰
+  theme: darker
+  macStyle: true
+  # 超过 400px 折叠，长代码不撑爆页面
+  height_limit: 400
+  word_wrap: false
+  copy: true
+  language: true
+  shrink: false
+  fullpage: false
+
+# ---------------- 社交 ----------------
+social:
+  fab fa-github: https://github.com/yjl184 || GitHub || '#24292e'
+  fas fa-envelope: mailto:2094229680@qq.com || Email || '#4a7dbe'
+
+# ---------------- 图片 ----------------
+# 主题自带的 favicon 是 .ico，默认值指向不存在的 favicon.png（线上 404）
+favicon: /img/favicon.ico
+
+avatar:
+  # 文字头像占位，后续换成真实图片只需改这一行
+  img: /img/avatar.svg
+  effect: false
+
+disable_top_img: false
+# 首页头图由 source/css/custom.css 的渐变实现，这里留空；如需换图填 /img/banner.jpg
+default_top_img:
+index_img:
+archive_img:
+tag_img:
+tag_per_img:
+category_img:
+category_per_img:
+footer_img: false
+background:
+
+cover:
+  index_enable: true
+  aside_enable: true
+  archives_enable: true
+  default_cover:
+
+error_img:
+  flink: /img/friend_404.gif
+  post_page: /img/404.jpg
+
+error_404:
+  # 打开后会生成 /404.html（GitHub Pages 会用它做自定义 404 页）
+  # 素材沿用主题自带的 error-page.png，无需额外图片
+  enable: true
+  subtitle: '页面走丢了，换个地址试试吧'
+  background: /img/error-page.png
+
+# ---------------- 文章元信息 ----------------
+post_meta:
+  page:
+    date_type: created
+    date_format: date
+    categories: true
+    tags: false
+    label: true
+  post:
+    position: left
+    # 用创建时间：避免每次重新构建把"更新时间"刷成当前时间
+    date_type: created
+    date_format: date
+    categories: true
+    tags: true
+    label: true
+
+# ---------------- 首页 ----------------
+index_site_info_top: 45%
+# 固定高度替代 100vh：移动端不会一次占满整屏
+index_top_img_height: 460px
+
+subtitle:
+  enable: true
+  effect: true
+  typed_option:
+  # 不调用任何第三方接口，纯本地打字机
+  source: false
+  sub:
+    - 计算机学院学生，记录课程实验与项目复盘
+    - 前端、后端与数据结构的学习笔记
+    - 持续更新中，欢迎交流指正
+
+# 4：封面在上、信息在下，窄屏最稳；无封面时也不会出现大片空白
+index_layout: 4
+
+index_post_content:
+  method: 2
+  length: 220
+
+# ---------------- 文章页 ----------------
+toc:
+  post: true
+  page: false
+  number: true
+  expand: false
+  style_simple: false
+  scroll_percent: true
+
+post_copyright:
+  enable: true
+  decode: false
+  author_href: https://github.com/yjl184
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+reward:
+  enable: false
+  text:
+  QR_code:
+
+post_edit:
+  enable: false
+  url:
+
+related_post:
+  enable: true
+  limit: 6
+  date_type: created
+
+post_pagination: 1
+
+noticeOutdate:
+  enable: false
+  style: flat
+  limit_day: 365
+  position: top
+  message_prev: It has been
+  message_next: days since the last update, the content of the article may be outdated.
+
+# ---------------- 页脚 ----------------
+footer:
+  nav:
+  owner:
+    enable: true
+    since: 2026
+  copyright:
+    enable: true
+    version: true
+  custom_text: 记录学习与成长 · 课程实验、编程练习与项目复盘
+
+# ---------------- 侧栏 ----------------
+aside:
+  enable: true
+  hide: false
+  button: true
+  mobile: true
+  position: right
+  display:
+    archive: true
+    tag: true
+    category: true
+  card_author:
+    enable: true
+    description: 记录课程实验、编程练习与项目复盘
+    button:
+      enable: true
+      icon: fab fa-github
+      text: Follow Me
+      link: https://github.com/yjl184
+  card_announcement:
+    enable: true
+    content: |
+      这里是 Mr杨 的技术笔记本：课程实验、编程练习与项目复盘的整理归档。
+      内容偏工程实践，欢迎交流指正。
+  card_recent_post:
+    enable: true
+    limit: 5
+    sort: date
+    sort_order:
+  card_newest_comments:
+    enable: false
+    sort_order:
+    limit: 6
+    storage: 10
+    avatar: true
+  card_categories:
+    # 只有一篇且已归类，关掉分类卡避免侧栏出现空卡片
+    enable: false
+    limit: 8
+    expand: none
+    sort_order:
+  card_tags:
+    enable: true
+    limit: 30
+    color: false
+    custom_colors:
+    orderby: length
+    order: 1
+    sort_order:
+  card_archives:
+    enable: true
+    type: monthly
+    format: YYYY年MM月
+    order: -1
+    limit: 8
+    sort_order:
+  card_post_series:
+    enable: true
+    series_title: false
+    orderBy: 'date'
+    order: -1
+  card_webinfo:
+    enable: true
+    post_count: true
+    # 关掉：主题用 Date.now() 生成这个值，无论内容多久没更新，页面永远显示"刚刚"，
+    # 属于误导性信息。文章发布时间在文章页和归档页都看得到。
+    last_push_date: false
+    sort_order:
+    # 建站时间，用于计算"运行时长"
+    runtime_date: '2026/11/19 11:24:19'
+
+# ---------------- 右下角按钮 ----------------
+rightside_bottom:
+
+translate:
+  enable: false
+  default: 繁
+  defaultEncoding: 2
+  translateDelay: 0
+  msgToTraditionalChinese: '繁'
+  msgToSimplifiedChinese: '簡'
+
+readmode: true
+
+darkmode:
+  enable: true
+  button: true
+  # 1：跟随系统偏好（系统不支持时按 18:00-06:00 自动切换）
+  autoChangeMode: 1
+  start:
+  end:
+
+# 返回顶部按钮内显示阅读百分比
+rightside_scroll_percent: true
+
+rightside_item_order:
+  enable: false
+  hide:
+  show:
+
+rightside_config_animation: true
+
+# ---------------- 全局 ----------------
+anchor:
+  auto_update: false
+  click_to_scroll: false
+
+photofigcaption: false
+
+copy:
+  enable: true
+  copyright:
+    enable: false
+    limit_count: 150
+
+wordcount:
+  # 需要 hexo-wordcount 插件（已加入 package.json）
+  enable: true
+  post_wordcount: true
+  min2read: true
+  total_wordcount: true
+
+busuanzi:
+  # 不蒜子：零账号、零 key、脚本约 2KB，国内可直连（相比 GA 在国内可达性更好）
+  # 风险：第三方免费服务，偶尔会慢或挂；已在前端加了兜底——6 秒内没回数就把那行隐藏，
+  # 不会再出现"一直转圈"的空计数器。
+  # 局限：只给全站 UV/PV 和单篇阅读量，没有来源、地域、停留时长；数据存在第三方，不归你所有。
+  site_uv: true
+  site_pv: true
+  page_pv: true
+  element_id:
+    site_uv:
+    site_pv:
+    page_pv:
+  element_class:
+    site_uv:
+    site_pv:
+    page_pv:
+
+# ---------------- 数学 ----------------
+math:
+  use:
+  per_page: true
+  hide_scrollbar: false
+  mathjax:
+    enableMenu: true
+    tags: none
+  katex:
+    copy_tex: false
+
+# ---------------- 搜索 ----------------
+# 未安装 hexo-generator-searchdb，保持关闭，避免生成空搜索索引
+search:
+  use:
+  placeholder:
+  algolia_search:
+    hitsPerPage: 6
+  local_search:
+    preload: false
+    top_n_per_article: 1
+    unescape: false
+    pagination:
+      enable: false
+      hitsPerPage: 8
+    CDN:
+  docsearch:
+    appId:
+    apiKey:
+    indices:
+    option:
+
+# ---------------- 分享 ----------------
+share:
+  use: sharejs
+  sharejs:
+    sites: wechat,weibo,qq
+  addtoany:
+    item: facebook,x,wechat,sina_weibo,facebook_messenger,email,copy_link
+
+# ---------------- 评论 ----------------
+comments:
+  # 暂时关闭：utterances 依赖的 YJL184/blog-comments 仓库还没建。
+  # 开着会让访客在文章页看到一个指向不存在仓库的报错框。
+  # 仓库建好、App 授权到位后，把下面这行改成 Utterances 即可启用（其余配置已写好）。
+  use:
+  text: true
+  # 懒加载：评论区滚到视口才注入 iframe，首屏不加载第三方脚本
+  lazyload: true
+  # Utterances 不支持评论计数，保持关闭，避免侧栏出现错误的评论数
+  count: false
+  card_post_count: false
+
+disqus:
+  shortname:
+  apikey:
+disqusjs:
+  shortname:
+  apikey:
+  option:
+livere:
+  uid:
+gitalk:
+  client_id:
+  client_secret:
+  repo:
+  owner:
+  admin:
+  option:
+valine:
+  appId:
+  appKey:
+  avatar: monsterid
+  serverURLs:
+  bg:
+  visitor: false
+  option:
+waline:
+  serverURL:
+  bg:
+  pageview: false
+  option:
+utterances:
+  # 评论存在 GitHub Issues 里：仓库必须 public，且要在该仓库上装一次 utterances App
+  # 安装地址 https://github.com/apps/utterances （只有第一次需要，之后自动建 issue）
+  # 没装时页面会显示 "utterances is not installed on this repository"
+  # 评论单独存一个仓库，避免和站点仓库的 issue 混在一起
+  # 该仓库必须是 public，且 utterances App 要能访问它
+  repo: YJL184/blog-comments
+  # 用 pathname 映射 issue：只要 permalink 不变，评论就不会丢
+  issue_term: pathname
+  # 明暗两套主题跟随站点 data-theme 自动切换；github-dark 与本站在 #0b0f19 的深色底最接近
+  light_theme: github-light
+  dark_theme: github-dark
+  # 留空即用官方 https://utteranc.es/client.js
+  js:
+  option:
+facebook_comments:
+  app_id:
+  user_id:
+  pageSize: 10
+  order_by: social
+  lang: en_US
+twikoo:
+  envId:
+  region:
+  visitor: false
+  option:
+giscus:
+  repo:
+  repo_id:
+  category_id:
+  light_theme: light
+  dark_theme: dark
+  js:
+  option:
+remark42:
+  host:
+  siteId:
+  option:
+artalk:
+  server:
+  site:
+  visitor: false
+  vote: false
+  option:
+
+# ---------------- 聊天 ----------------
+chat:
+  use:
+  rightside_button: false
+  button_hide_show: false
+chatra:
+  id:
+tidio:
+  public_key:
+crisp:
+  website_id:
+knocket:
+  identifier:
+
+# ---------------- 统计 ----------------
+baidu_analytics:
+google_analytics:
+cloudflare_analytics:
+microsoft_clarity:
+umami_analytics:
+  enable: false
+  serverURL:
+  script_name: script.js
+  website_id:
+  option:
+  UV_PV:
+    site_uv: false
+    site_pv: false
+    page_pv: false
+    token:
+google_tag_manager:
+  tag_id:
+  domain:
+
+# ---------------- 广告 ----------------
+google_adsense:
+  enable: false
+  auto_ads: true
+  js: https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js
+  client:
+  enable_page_level_ads: true
+ad:
+  index:
+  aside:
+  post:
+
+# ---------------- 站点验证 ----------------
+site_verification:
+
+# ---------------- 配色与美化 ----------------
+# 明暗模式共用同一套强调色（暗色面板色由 custom.css 统一）
+theme_color:
+  enable: true
+  main: '#4a6cf7'
+  paginator: '#22b8cf'
+  button_hover: '#2f4fd8'
+  text_selection: '#4a6cf7'
+  link_color: '#4a6cf7'
+  # 次要文字：#7b869b 在浅色底 #f6f7fb 上对比度约 3.5:1，低于 WCAG AA 的 4.5:1
+  # 调深到 #64708a（约 4.6:1），观感几乎不变但可读性达标
+  meta_color: '#64708a'
+  hr_color: '#d8e0ff'
+  code_foreground: '#2f4fd8'
+  code_background: 'rgba(74, 108, 247, .08)'
+  toc_color: '#4a6cf7'
+  blockquote_padding_color: '#4a6cf7'
+  blockquote_background_color: '#4a6cf7'
+  scrollbar_color: '#4a6cf7'
+  meta_theme_color_light: '#ffffff'
+  meta_theme_color_dark: '#0b0f19'
+
+category_ui:
+tag_ui:
+
+rounded_corners_ui: true
+text_align_justify: false
+
+mask:
+  header: true
+  footer: true
+
+preloader:
+  enable: false
+  source: 1
+  pace_css_url:
+
+enter_transitions: true
+
+display_mode: light
+
+beautify:
+  enable: false
+  field: post
+  title_prefix_icon:
+  title_prefix_icon_color:
+
+# ---------------- 字体 ----------------
+font:
+  global_font_size: 15px
+  code_font_size: 14px
+  font_family: '"Segoe UI", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", Roboto, Helvetica, Arial, sans-serif'
+  code_font_family: '"JetBrains Mono", "Cascadia Code", "Fira Code", Consolas, Monaco, "Courier New", monospace'
+
+blog_title_font:
+  font_link:
+  font_family: '"PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Segoe UI", sans-serif'
+
+hr_icon:
+  enable: true
+  icon:
+  icon_top:
+
+activate_power_mode:
+  enable: false
+  colorful: true
+  shake: true
+  mobile: false
+
+# ---------------- 背景动效（保持关闭，避免拖慢首屏） ----------------
+canvas_ribbon:
+  enable: false
+  size: 150
+  alpha: 0.6
+  zIndex: -1
+  click_to_change: false
+  mobile: false
+
+canvas_fluttering_ribbon:
+  enable: false
+  mobile: false
+
+canvas_nest:
+  enable: false
+  color: '0,0,255'
+  opacity: 0.7
+  zIndex: -1
+  count: 99
+  mobile: false
+
+fireworks:
+  enable: false
+  zIndex: 9999
+  mobile: false
+
+click_heart:
+  enable: false
+  mobile: false
+
+clickShowText:
+  enable: false
+  text:
+  fontSize: 15px
+  random: false
+  mobile: false
+
+# ---------------- 灯箱 ----------------
+lightbox: fancybox
+
+# ---------------- 标签插件 ----------------
+series:
+  enable: false
+  orderBy: 'title'
+  order: 1
+  number: true
+
+abcjs:
+  enable: false
+  per_page: true
+
+mermaid:
+  enable: false
+  code_write: false
+  theme:
+    light: default
+    dark: dark
+  open_in_new_tab: true
+  zoom_pan: true
+
+chartjs:
+  enable: false
+  fontColor:
+    light: 'rgba(0, 0, 0, 0.8)'
+    dark: 'rgba(255, 255, 255, 0.8)'
+  borderColor:
+    light: 'rgba(0, 0, 0, 0.1)'
+    dark: 'rgba(255, 255, 255, 0.2)'
+  scale_ticks_backdropColor:
+    light: 'transparent'
+    dark: 'transparent'
+
+note:
+  style: flat
+  icons: true
+  border_radius: 8
+  light_bg_offset: 0
+
+# ---------------- 其他 ----------------
+pjax:
+  enable: false
+  exclude:
+
+snackbar:
+  enable: false
+  position: bottom-left
+  bg_light: '#4a6cf7'
+  bg_dark: '#1f1f1f'
+
+instantpage: false
+
+lazyload:
+  # 使用浏览器原生 loading="lazy"，不引入任何第三方懒加载库
+  enable: true
+  native: true
+  field: site
+  placeholder:
+  blur: false
+
+pwa:
+  enable: false
+  manifest:
+  apple_touch_icon:
+  favicon_32_32:
+  favicon_16_16:
+  mask_icon:
+
+Open_Graph_meta:
+  enable: true
+  option:
+
+structured_data:
+  enable: true
+  alternate_name:
+    - 计算机学院学生的技术笔记
+    - yjl184.github.io
+
+css_prefix: true
+
+# ---------------- 注入 ----------------
+inject:
+  head:
+    - <link rel="stylesheet" href="/css/custom.css">
+    - <link rel="stylesheet" href="/css/home-index.css">
+    - <meta name="keywords" content="计算机,编程,学习笔记,前端,后端,数据结构,算法,项目复盘,Hexo,博客">
+  bottom:
+    - |
+      <script>
+      (function () {
+        // 只在文章页显示进度条：首页/归档/标签页没有 #article-container，
+        // 那些页面的"阅读进度"没有语义，压在头图上只是视觉噪声。
+        if (!document.getElementById('article-container')) return
+        var bar = document.createElement('div')
+        bar.id = 'read-progress'
+        bar.setAttribute('aria-hidden', 'true')
+        document.body.appendChild(bar)
+        var raf = 0
+        function update() {
+          raf = 0
+          var doc = document.documentElement
+          var max = doc.scrollHeight - doc.clientHeight
+          var top = window.pageYOffset || doc.scrollTop || 0
+          var p = max > 0 ? top / max : 0
+          bar.style.transform = 'scaleX(' + p + ')'
+          bar.style.opacity = max > 120 ? 1 : 0
+        }
+        function onScroll() {
+          if (!raf) raf = window.requestAnimationFrame(update)
+        }
+        window.addEventListener('scroll', onScroll, { passive: true })
+        window.addEventListener('resize', onScroll, { passive: true })
+        update()
+      })()
+      </script>
+    # 不蒜子兜底：6 秒内没回数就先隐藏整行（避免永久转圈）；
+    # 之后用 MutationObserver 盯着计数元素，数据一到就自动恢复显示。
+    - |
+      <script>
+      (function () {
+        var TARGETS = [
+          ['busuanzi_value_site_uv', '.webinfo-item'],
+          ['busuanzi_value_site_pv', '.webinfo-item'],
+          ['busuanzi_value_page_pv', '.post-meta-pv-cv']
+        ]
+        TARGETS.forEach(function (t) {
+          var el = document.getElementById(t[0])
+          if (!el) return
+          var box = el.closest(t[1]) || el.parentElement
+          if (!box) return
+          var pending = function () {
+            return !!el.querySelector('.fa-spinner') || !(el.textContent || '').trim()
+          }
+          var sync = function () { box.style.display = pending() ? 'none' : '' }
+          setTimeout(sync, 6000)
+          new MutationObserver(sync).observe(el, { childList: true, subtree: true, characterData: true })
+        })
+      })()
+      </script>
+
+# ---------------- CDN ----------------
+# 内部资源走本地，第三方走免费 jsDelivr；无需任何账号或付费
+CDN:
+  internal_provider: local
+  third_party_provider: jsdelivr
+  version: true
+  custom_format:
+  option:

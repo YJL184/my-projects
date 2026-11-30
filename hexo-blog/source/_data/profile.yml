@@ -1,0 +1,31 @@
+# 首页「关于我」区块的数据。改这里即可，不用动模板。
+name: Mr杨
+kicker: 计算机学院 · 技术笔记
+# 一句话定位：具体 > 空泛（"计算机学院大三 / 后端方向" 优于 "热爱编程"）
+tagline: 记录一个计算机学生的成长：课程实验、项目复盘与踩坑日记。
+bio: |
+  计算机学院在读，最近在补 C 语言、Linux 与计算机网络的基础。这里放我做完的项目、
+  写完的复盘，以及那些半夜三点才想明白的技术细节。
+links:
+  - label: GitHub
+    icon: fab fa-github
+    url: https://github.com/yjl184
+  - label: 邮箱
+    icon: fas fa-envelope
+    url: mailto:2094229680@qq.com
+  - label: 归档
+    icon: fas fa-archive
+    url: /archives/
+
+# 技术栈：只写真正用过的，note 是一句限定说明（方向没定就先写"课程/练习"口径）。
+# 增删改都在这里，首页会自动重排。
+stack:
+  - { name: C 语言, note: 系统编程基础 }
+  - { name: Linux, note: 命令行与服务管理 }
+  - { name: Git, note: 版本管理 }
+
+# 正在学：放最近真的在推进的东西，2–4 条即可，写多了会稀释重点。
+learning:
+  - Python
+  - TCP/IP 四层
+  - Wireshark 抓包

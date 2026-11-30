@@ -1,0 +1,622 @@
+/* ==========================================================================
+   17. 首页「作品索引页」门面
+   说明：由 scripts/home-index.js 生成 .hi-index 结构，本段只负责外观。
+        不改主题源码；样式全部限定在 #page:has(.hi-index) 作用域内。
+   ========================================================================== */
+
+/* 门面页去掉主题的卡片底色与内边距，让 hero 可以整幅铺开 */
+#page:has(.hi-index) {
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+  border-radius: 0;
+}
+
+#page:has(.hi-index) .page-title {
+  display: none;
+}
+
+.hi-index {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px 72px;
+}
+
+/* ---------- 首屏 ---------- */
+.hi-hero {
+  position: relative;
+  margin-top: 24px;
+  padding: 56px 44px 44px;
+  border-radius: 20px;
+  background:
+    radial-gradient(900px 460px at 8% 0%, rgba(74, 108, 247, 0.35), transparent 62%),
+    radial-gradient(720px 400px at 92% 18%, rgba(34, 184, 207, 0.28), transparent 64%),
+    linear-gradient(135deg, #0b1220 0%, #16213c 55%, #1b2a4a 100%);
+  color: #eef2ff;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* 细网格纹理，增加"设计过"的质感；用遮罩淡出，避免抢文字 */
+.hi-hero::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(120% 90% at 50% 0%, #000 30%, transparent 78%);
+  mask-image: radial-gradient(120% 90% at 50% 0%, #000 30%, transparent 78%);
+  content: '';
+}
+
+.hi-kicker {
+  margin: 0 0 14px;
+  color: rgba(238, 242, 255, 0.66);
+  font-size: 0.82rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.hi-title {
+  margin: 0 0 14px;
+  color: #ffffff;
+  font-size: clamp(2rem, 4.6vw, 3.1rem);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 1.15;
+  text-shadow: 0 2px 24px rgba(4, 8, 18, 0.5);
+}
+
+.hi-lead {
+  max-width: 40em;
+  margin: 0 0 28px;
+  color: rgba(238, 242, 255, 0.82);
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+.hi-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 34px;
+}
+
+.hi-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #eef2ff;
+  font-size: 0.94rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.hi-btn:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.hi-btn-primary {
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--ui-accent), var(--ui-cyan));
+  color: #ffffff;
+}
+
+.hi-btn-primary:hover {
+  background: linear-gradient(135deg, var(--ui-accent-strong), #1aa3b8);
+  color: #ffffff;
+}
+
+.hi-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 34px;
+  margin: 0;
+  padding: 22px 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  list-style: none;
+}
+
+.hi-stats li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+}
+
+.hi-stats b {
+  color: #ffffff;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.hi-stats span {
+  color: rgba(238, 242, 255, 0.6);
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+}
+
+/* ---------- 通用区块 ---------- */
+.hi-section {
+  margin-top: 56px;
+}
+
+.hi-h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 22px;
+  padding-left: 12px;
+  border-left: 4px solid var(--ui-accent);
+  border-bottom: none;
+  color: var(--font-color);
+  font-size: 1.32rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.hi-h2 i {
+  color: var(--ui-accent);
+  font-size: 1rem;
+}
+
+.hi-p {
+  max-width: 46em;
+  margin: 0;
+  color: var(--font-color);
+  font-size: 0.98rem;
+  line-height: 1.85;
+}
+
+/* ---------- 关于我 / 联系我 ---------- */
+.hi-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.hi-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 1px solid var(--ui-line);
+  border-radius: 999px;
+  background: var(--card-bg);
+  color: var(--font-color);
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.hi-link:hover {
+  border-color: rgba(74, 108, 247, 0.45);
+  color: var(--ui-accent);
+  transform: translateY(-1px);
+}
+
+.hi-link i {
+  color: var(--ui-accent);
+}
+
+/* ---------- 作品集 ---------- */
+.hi-projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 18px;
+}
+
+.hi-project {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px;
+  border: 1px solid var(--ui-line);
+  border-radius: 14px;
+  background: var(--card-bg);
+  box-shadow: var(--ui-shadow);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.hi-project:hover {
+  border-color: rgba(74, 108, 247, 0.35);
+  box-shadow: var(--ui-shadow-hover);
+  transform: translateY(-3px);
+}
+
+.hi-project-title {
+  margin: 0;
+  color: var(--font-color);
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+.hi-project-desc {
+  flex: 1 1 auto;
+  margin: 0;
+  color: var(--card-meta);
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+.hi-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hi-stack li {
+  margin: 0;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: var(--ui-accent-soft);
+  color: var(--ui-accent-strong);
+  font-size: 0.76rem;
+  letter-spacing: 0.02em;
+}
+
+.hi-project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hi-btn-sm {
+  padding: 6px 14px;
+  border: 1px solid var(--ui-line);
+  background: transparent;
+  color: var(--font-color);
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.hi-btn-sm:hover {
+  border-color: rgba(74, 108, 247, 0.45);
+  background: var(--ui-accent-soft);
+  color: var(--ui-accent);
+}
+
+.hi-project-posts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px dashed var(--ui-line);
+  color: var(--card-meta);
+  font-size: 0.84rem;
+}
+
+.hi-project-posts i {
+  margin-right: 2px;
+}
+
+.hi-project-posts a {
+  color: var(--ui-accent);
+  text-decoration: none;
+}
+
+.hi-project-posts a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- 最新文章 ---------- */
+.hi-posts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hi-post {
+  margin: 0;
+  padding: 18px 0;
+  border-bottom: 1px dashed var(--ui-line);
+}
+
+.hi-post:first-child {
+  padding-top: 0;
+}
+
+.hi-post-title {
+  display: inline-block;
+  color: var(--font-color);
+  font-size: 1.04rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.hi-post-title:hover {
+  color: var(--ui-accent);
+}
+
+.hi-post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  color: var(--card-meta);
+  font-size: 0.82rem;
+}
+
+.hi-tag {
+  color: var(--ui-accent);
+  text-decoration: none;
+}
+
+.hi-tag:hover {
+  text-decoration: underline;
+}
+
+.hi-post-desc {
+  margin: 8px 0 0;
+  color: var(--card-meta);
+  font-size: 0.9rem;
+  line-height: 1.75;
+}
+
+.hi-empty {
+  margin: 0;
+  padding: 24px 0;
+  color: var(--card-meta);
+  font-size: 0.92rem;
+}
+
+.hi-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  color: var(--ui-accent);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.hi-more i {
+  transition: transform 0.2s ease;
+}
+
+.hi-more:hover i {
+  transform: translateX(4px);
+}
+
+/* ---------- 文章分类 ---------- */
+.hi-cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hi-cats li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 8px 8px 16px;
+  border: 1px solid var(--ui-line);
+  border-radius: 999px;
+  background: var(--card-bg);
+}
+
+.hi-cat {
+  color: var(--font-color);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.hi-cat:hover {
+  color: var(--ui-accent);
+}
+
+.hi-cat-count {
+  min-width: 24px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--ui-accent-soft);
+  color: var(--ui-accent-strong);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ---------- 技术栈 / 正在学 ---------- */
+.hi-skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hi-skill {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px solid var(--ui-line);
+  border-radius: 10px;
+  background: var(--card-bg);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.hi-skill:hover {
+  border-color: rgba(74, 108, 247, 0.35);
+  transform: translateY(-2px);
+}
+
+.hi-skill b {
+  color: var(--font-color);
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+
+.hi-skill span {
+  color: var(--card-meta);
+  font-size: 0.8rem;
+}
+
+.hi-learning {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 18px;
+  padding: 14px 18px;
+  border: 1px dashed var(--ui-line);
+  border-radius: 10px;
+  background: var(--ui-accent-soft);
+}
+
+.hi-learning-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ui-accent-strong);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.hi-learning ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hi-learning li {
+  margin: 0;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--card-bg);
+  color: var(--font-color);
+  font-size: 0.84rem;
+}
+
+/* ---------- 深色模式微调 ---------- */
+[data-theme='dark'] .hi-project {
+  background: var(--card-bg);
+}
+
+[data-theme='dark'] .hi-stack li {
+  background: rgba(139, 163, 255, 0.16);
+  color: #8ba3ff;
+}
+
+[data-theme='dark'] .hi-cat-count {
+  background: rgba(139, 163, 255, 0.16);
+  color: #8ba3ff;
+}
+
+[data-theme='dark'] .hi-link,
+[data-theme='dark'] .hi-cats li,
+[data-theme='dark'] .hi-btn-sm {
+  border-color: rgba(230, 235, 245, 0.14);
+}
+
+[data-theme='dark'] .hi-skill {
+  border-color: rgba(230, 235, 245, 0.12);
+}
+
+[data-theme='dark'] .hi-learning {
+  border-color: rgba(139, 163, 255, 0.28);
+  background: rgba(139, 163, 255, 0.1);
+}
+
+[data-theme='dark'] .hi-learning-label {
+  color: #8ba3ff;
+}
+
+[data-theme='dark'] .hi-learning li {
+  background: rgba(139, 163, 255, 0.14);
+}
+
+/* ---------- 移动端 ---------- */
+@media screen and (max-width: 768px) {
+  .hi-index {
+    padding: 0 14px 56px;
+  }
+
+  .hi-hero {
+    margin-top: 14px;
+    padding: 36px 22px 30px;
+    border-radius: 16px;
+  }
+
+  .hi-title {
+    font-size: 1.9rem;
+  }
+
+  .hi-lead {
+    font-size: 0.96rem;
+  }
+
+  .hi-stats {
+    gap: 22px 28px;
+    padding-top: 18px;
+  }
+
+  .hi-stats b {
+    font-size: 1.28rem;
+  }
+
+  .hi-section {
+    margin-top: 40px;
+  }
+
+  .hi-h2 {
+    font-size: 1.16rem;
+  }
+
+  .hi-projects {
+    grid-template-columns: 1fr;
+  }
+
+  .hi-project {
+    padding: 18px;
+  }
+
+  .hi-project:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hi-btn,
+  .hi-link,
+  .hi-project,
+  .hi-more i {
+    transition: none;
+  }
+
+  .hi-project:hover,
+  .hi-btn:hover,
+  .hi-link:hover {
+    transform: none;
+  }
+}

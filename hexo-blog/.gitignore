@@ -1,0 +1,13 @@
+.DS_Store
+Thumbs.db
+db.json
+*.log
+npm-debug.log*
+
+node_modules/
+public/
+.deploy_git/
+# 本地预览/备份产物（不参与构建与部署）
+.preview*/
+.backup/
+

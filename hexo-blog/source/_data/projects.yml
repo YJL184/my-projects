@@ -1,0 +1,24 @@
+# 首页「作品集」数据。只放 3-5 个代表作，每个都尽量有「代码 + 复盘」双链接。
+# 字段：name 名称 / desc 一句话价值 / stack 技术栈 / repo 代码 / demo 在线地址 / posts 解读文章
+- name: 个人技术博客
+  desc: 用 Hexo + Butterfly 从零搭的静态博客，自己改了一套配色、排版与性能细节
+  stack:
+    - Hexo
+    - Butterfly
+    - CSS
+    - GitHub Pages
+  repo: https://github.com/YJL184/YJL184.github.io
+  demo: https://yjl184.github.io/
+  posts:
+    - title: Hello World
+      url: /2026/11/19/hello-world/
+
+# 复制下面这段，改字段即可新增一个项目：
+# - name: 项目名
+#   desc: 解决什么问题（一句动词开头）
+#   stack: [React, Node.js]
+#   repo: https://github.com/yjl184/xxx
+#   demo: https://example.com
+#   posts:
+#     - title: 这篇讲设计
+#       url: /2026/11/20/xxx/

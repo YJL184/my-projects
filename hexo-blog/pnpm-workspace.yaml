@@ -1,0 +1,10 @@
+# pnpm 用平坦（npm 风格）的 node_modules 布局。
+#
+# 为什么需要它：Butterfly 的主题脚本用 require('hexo-util') 这类裸模块名加载依赖，
+# pnpm 默认隔离布局配合 Windows 目录联接时解析失败，构建会报一堆
+#   ERROR Script load failed: ... Cannot find module 'hexo-util'
+# 且往往仍然"构建成功"，只是主题功能静默失效。
+#
+# 注意：这项配置写在 pnpm-workspace.yaml 里才生效（pnpm 10.15+ 起）。
+# 曾在 .npmrc 里写 node-linker=hoisted，实测在 pnpm 11 下被忽略，不要再用那种写法。
+nodeLinker: hoisted

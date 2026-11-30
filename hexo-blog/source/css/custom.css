@@ -1,0 +1,523 @@
+/* ==========================================================================
+   yjl184 博客 — 站点级外观覆盖
+   说明：本文件只通过 CSS 变量与选择器覆盖主题表现，不修改 themes/ 内部源码，
+        主题升级不会覆盖这里的改动。
+   结构：1 设计令牌 / 2 明暗统一 / 3 首页 Banner / 4 侧栏卡片 /
+        5 文章卡片与正文排版 / 6 代码块 / 7 阅读进度条 / 8 移动端 / 9 无障碍
+   ========================================================================== */
+
+/* ---------- 1. 设计令牌 ---------- */
+:root {
+  --ui-accent: #4a6cf7;
+  --ui-accent-strong: #2f4fd8;
+  --ui-accent-soft: rgba(74, 108, 247, 0.1);
+  --ui-cyan: #22b8cf;
+  --ui-radius: 12px;
+  --ui-radius-sm: 8px;
+  --ui-line: rgba(120, 138, 178, 0.16);
+  --ui-shadow: 0 6px 20px rgba(23, 32, 74, 0.07);
+  --ui-shadow-hover: 0 10px 28px rgba(23, 32, 74, 0.13);
+}
+
+/* ---------- 2. 明暗统一：覆盖 Butterfly 自身令牌 ---------- */
+:root {
+  --global-font-size: 15px;
+  --global-bg: #f6f7fb;
+  --card-bg: #ffffff;
+  --font-color: #31384a;
+  --card-meta: #64708a;
+  --sidebar-bg: #eef1f8;
+  --sidebar-menu-bg: #ffffff;
+  --btn-bg: var(--ui-accent);
+  --btn-hover-color: var(--ui-accent-strong);
+  --btn-color: #ffffff;
+  --text-bg-hover: rgba(74, 108, 247, 0.75);
+  /* 注意：不要覆盖 --light-grey / --dark-grey。
+     主题把它们当"文字颜色"用（#site-subtitle、#scroll-down、页脚、导航标题、分页），
+     深色模式下主题默认是 rgba(255,255,255,.7)；改成深色底纹色会让这些文字压在深色头图上直接看不见。 */
+  --hr-border: #d8e0ff;
+  --hr-before-color: var(--ui-accent);
+  --search-bg: #f2f4fa;
+  --blockquote-bg: var(--ui-accent-soft);
+  --blockquote-color: #45506b;
+  --toc-link-color: var(--ui-accent);
+  --scrollbar-color: var(--ui-accent);
+  --mark-bg: rgba(11, 15, 25, 0.32);
+  --card-box-shadow: var(--ui-shadow);
+  --card-hover-box-shadow: var(--ui-shadow-hover);
+}
+
+[data-theme='dark'] {
+  --global-bg: #0b0f19;
+  --card-bg: #141a26;
+  --font-color: rgba(230, 235, 245, 0.82);
+  --card-meta: rgba(230, 235, 245, 0.55);
+  --sidebar-bg: #0e141e;
+  --sidebar-menu-bg: #18202e;
+  --btn-bg: #3b56d6;
+  --btn-hover-color: #5b78ff;
+  --btn-color: #ffffff;
+  --text-bg-hover: rgba(74, 108, 247, 0.55);
+  --hr-border: rgba(74, 108, 247, 0.35);
+  --hr-before-color: #6c8bff;
+  --search-bg: #111827;
+  --blockquote-bg: rgba(74, 108, 247, 0.12);
+  --blockquote-color: rgba(230, 235, 245, 0.78);
+  --toc-link-color: #8ba3ff;
+  --scrollbar-color: var(--ui-accent);
+  --mark-bg: rgba(3, 6, 12, 0.55);
+  --card-box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  --card-hover-box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+}
+
+::selection {
+  color: #fff;
+  background-color: var(--ui-accent);
+}
+
+/* ---------- 3. 首页 Banner ---------- */
+/* 无图片素材时用渐变撑起首页头图；后续若设置 index_img，图片会覆盖此渐变 */
+#page-header {
+  background-color: #0d1424;
+  background-image:
+    radial-gradient(1100px 560px at 12% 8%, rgba(74, 108, 247, 0.55), transparent 62%),
+    radial-gradient(900px 520px at 88% 18%, rgba(34, 184, 207, 0.4), transparent 64%),
+    linear-gradient(135deg, #0b1220 0%, #16213c 48%, #1b2a4a 100%);
+  background-size: cover;
+}
+
+#page-header #site-title {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 18px rgba(4, 8, 18, 0.55);
+}
+
+#page-header #site-subtitle {
+  text-shadow: 0 2px 12px rgba(4, 8, 18, 0.5);
+}
+
+#page-header #scroll-down .scroll-down-effects {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* 统一卡片/分页圆角：与主题自身的圆角选择器对齐，保证整站一致 */
+.layout > div:first-child:not(.nc),
+#recent-posts .recent-post-item,
+#article-container .shuoshuo-item,
+#aside-content .card-widget,
+.layout .pagination > *:not(.space) {
+  border-radius: var(--ui-radius);
+}
+
+/* ---------- 4. 侧栏卡片 ---------- */
+.card-widget {
+  border: 1px solid var(--ui-line);
+  transition: box-shadow 0.3s ease;
+}
+
+.card-widget:hover {
+  box-shadow: var(--ui-shadow-hover);
+}
+
+.card-widget .item-headline {
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.card-info .author-info-name {
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.card-info .author-info-description {
+  line-height: 1.65;
+  opacity: 0.9;
+}
+
+#card-info-btn {
+  border-radius: var(--ui-radius-sm);
+  background-color: var(--ui-accent);
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+#card-info-btn:hover {
+  background-color: var(--ui-accent-strong);
+  transform: translateY(-2px);
+}
+
+.card-announcement .announcement_content {
+  font-size: 0.94rem;
+  line-height: 1.78;
+}
+
+.card-archives .card-archive-list-link:hover,
+.card-tags .card-tag-cloud a:hover {
+  color: var(--ui-accent);
+}
+
+.card-webinfo .webinfo-item {
+  line-height: 1.8;
+}
+
+/* ---------- 5. 文章卡片与正文排版 ---------- */
+.recent-post-item {
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-radius);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.recent-post-item:hover {
+  box-shadow: var(--ui-shadow-hover);
+  transform: translateY(-3px);
+}
+
+.recent-post-item .article-title {
+  font-weight: 700;
+}
+
+#article-container {
+  font-size: 1rem;
+  line-height: 1.78;
+  word-break: break-word;
+}
+
+#article-container p {
+  margin: 0 0 0.9em;
+}
+
+#article-container h2,
+#article-container h3,
+#article-container h4 {
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+#article-container h2 {
+  margin-top: 2em;
+  padding-left: 12px;
+  border-left: 4px solid var(--ui-accent);
+  border-bottom: none;
+}
+
+#article-container blockquote {
+  border-left: 3px solid var(--ui-accent);
+  border-radius: var(--ui-radius-sm);
+}
+
+#article-container img {
+  border-radius: var(--ui-radius-sm);
+}
+
+#article-container table {
+  border-radius: var(--ui-radius-sm);
+  overflow: hidden;
+}
+
+#article-container :not(pre) > code {
+  border-radius: 4px;
+  padding: 2px 5px;
+}
+
+/* 目录：当前项更醒目 */
+#toc .toc-link.active {
+  color: var(--ui-accent);
+  font-weight: 700;
+}
+
+/* 版权卡与相关推荐同样收敛圆角 */
+.post-copyright {
+  border-radius: var(--ui-radius-sm);
+}
+
+/* ---------- 6. 代码块 ---------- */
+figure.highlight,
+pre {
+  border-radius: var(--ui-radius-sm);
+}
+
+figure.highlight {
+  box-shadow: var(--ui-shadow);
+}
+
+figure.highlight .line:hover {
+  background-color: rgba(74, 108, 247, 0.08);
+}
+
+/* ---------- 7. 阅读进度条（由 inject 注入的脚本驱动） ---------- */
+#read-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  width: 100%;
+  height: 3px;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--ui-accent), var(--ui-cyan));
+  pointer-events: none;
+  opacity: 0;
+  transition: transform 0.1s linear, opacity 0.3s ease;
+  will-change: transform;
+}
+
+/* ---------- 8. 移动端 ---------- */
+@media screen and (max-width: 768px) {
+  :root {
+    --global-font-size: 14.5px;
+  }
+
+  /* iOS 下 fixed 背景会抖动，强制滚动附着 */
+  #page-header,
+  #page-header.full_page {
+    background-attachment: scroll !important;
+  }
+
+  .card-widget {
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  .recent-post-item {
+    border-radius: 12px;
+  }
+
+  .recent-post-item:hover {
+    transform: none;
+  }
+
+  #article-container {
+    font-size: 0.975rem;
+    line-height: 1.72;
+  }
+
+  #article-container h2 {
+    margin-top: 1.6em;
+  }
+
+  #read-progress {
+    height: 2.5px;
+  }
+}
+
+/* ---------- 9. 无障碍：尊重系统减少动效偏好 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .recent-post-item,
+  .card-widget,
+  #card-info-btn {
+    transition: none;
+  }
+
+  .recent-post-item:hover,
+  #card-info-btn:hover {
+    transform: none;
+  }
+}
+
+/* ---------- 10. 键盘焦点可见性（无障碍） ---------- */
+/* 主题在卡片/导航上会裁掉默认轮廓，统一换成强调色细环，键盘用户能看清落点 */
+:focus-visible {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+[data-theme='dark'] :focus-visible {
+  outline-color: #8ba3ff;
+}
+
+/* 鼠标点击不弹焦点环，只有键盘操作才显示 */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ---------- 11. 导航：更稳的毛玻璃 + 细分隔线 ---------- */
+/* 主题默认 blur(7px) + 70% 白，滚动时文字偶尔会与头图糊在一起；加深模糊并补一条压线。
+   没有头图的页面（404、disable_top_img）用的是 .not-top-img，一并处理，避免白底上文字直接压字。 */
+#page-header.nav-fixed #nav,
+#page-header.not-top-img #nav {
+  background: rgba(255, 255, 255, 0.82);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  backdrop-filter: blur(12px) saturate(180%);
+  border-bottom: 1px solid var(--ui-line);
+  box-shadow: 0 1px 0 rgba(23, 32, 74, 0.03);
+}
+
+[data-theme='dark'] #page-header.nav-fixed #nav,
+[data-theme='dark'] #page-header.not-top-img #nav {
+  background: rgba(11, 15, 25, 0.78);
+  border-bottom-color: rgba(230, 235, 245, 0.08);
+}
+
+/* ---------- 12. 正文链接与文章卡片 ---------- */
+/* 只给段落/列表/表格里的行内链接加下划线，避免把按钮和图片链接也画上线。
+   链接色比主题主色 #4a6cf7 略深（#4a6cf7 在白底上只有 4.39:1，正文链接需要 4.5:1）；
+   #3f5fe8 白底 5.23:1、页面底 4.89:1，肉眼几乎看不出色差。 */
+#article-container p a,
+#article-container li a,
+#article-container td a {
+  color: #3f5fe8;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(74, 108, 247, 0.28);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+#article-container p a:hover,
+#article-container li a:hover,
+#article-container td a:hover {
+  color: var(--ui-accent-strong);
+  border-bottom-color: currentColor;
+}
+
+[data-theme='dark'] #article-container p a,
+[data-theme='dark'] #article-container li a,
+[data-theme='dark'] #article-container td a {
+  color: #8ba3ff;
+  border-bottom-color: rgba(139, 163, 255, 0.32);
+}
+
+.recent-post-item:hover {
+  border-color: rgba(74, 108, 247, 0.32);
+}
+
+.recent-post-item:hover .article-title {
+  color: var(--ui-accent);
+}
+
+.recent-post-item .article-title {
+  transition: color 0.25s ease;
+}
+
+/* 无封面的文章卡片：左侧加一条强调色描边，和侧栏卡片区分开层次。
+   用 :has() 精确命中"没有封面"的卡片；浏览器不支持时只是少一条线，不影响布局。 */
+.recent-post-item:has(.recent-post-info.no-cover) {
+  border-left: 3px solid rgba(74, 108, 247, 0.4);
+}
+
+.recent-post-item:has(.recent-post-info.no-cover):hover {
+  border-left-color: var(--ui-accent);
+}
+
+[data-theme='dark'] .recent-post-item:has(.recent-post-info.no-cover) {
+  border-left-color: rgba(139, 163, 255, 0.45);
+}
+
+[data-theme='dark'] .recent-post-item:has(.recent-post-info.no-cover):hover {
+  border-left-color: #8ba3ff;
+}
+
+/* ---------- 13. 表格斑马纹 ---------- */
+#article-container table tbody tr:nth-child(2n) {
+  background-color: rgba(120, 138, 178, 0.06);
+}
+
+[data-theme='dark'] #article-container table tbody tr:nth-child(2n) {
+  background-color: rgba(230, 235, 245, 0.04);
+}
+
+/* ---------- 14. 图片：限制尺寸、防抖动、加载底衬 ---------- */
+#article-container img {
+  max-width: 100%;
+  height: auto;
+  background-color: rgba(120, 138, 178, 0.06);
+}
+
+/* 代码块横向滚动条收窄，长行拖动时不挡内容 */
+figure.highlight pre,
+figure.highlight .code pre {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.32) transparent;
+}
+
+/* ---------- 15. 版权卡描边与标签云对比度 ---------- */
+/* 主题用 --light-grey 给版权卡描边，恢复主题默认色后偏亮，这里收回成细边 */
+.post-copyright {
+  border-color: var(--ui-line);
+}
+
+[data-theme='dark'] .post-copyright {
+  border-color: rgba(230, 235, 245, 0.12);
+}
+
+/* 版权卡里的链接：主题默认 #99a9bf，白底只有 2.39:1，看不清 */
+.post-copyright a {
+  color: #3f5fe8;
+}
+
+[data-theme='dark'] .post-copyright a {
+  color: #8ba3ff;
+}
+
+/* 侧栏标签云：颜色是主题写在元素 inline style 上的 #999（白底 2.85:1），
+   只能用 !important 覆盖；对齐次要文字色 #64708a（4.64:1）。 */
+.card-tag-cloud a {
+  color: #64708a !important;
+}
+
+[data-theme='dark'] .card-tag-cloud a {
+  color: rgba(230, 235, 245, 0.62) !important;
+}
+
+/* 标签页云：主题是白字 + 每档不同底色，实测最低只有 2.31:1。
+   改成统一的强调色胶囊，明暗两套都过 4.5:1，也更符合"统一配色"。 */
+.tag-cloud-list a {
+  background: rgba(74, 108, 247, 0.1) !important;
+  color: #3f5fe8 !important;
+  border: 1px solid rgba(74, 108, 247, 0.22);
+}
+
+.tag-cloud-list a:hover {
+  background: var(--ui-accent) !important;
+  color: #ffffff !important;
+  border-color: var(--ui-accent);
+}
+
+[data-theme='dark'] .tag-cloud-list a {
+  background: rgba(139, 163, 255, 0.14) !important;
+  color: #8ba3ff !important;
+  border-color: rgba(139, 163, 255, 0.26);
+}
+
+[data-theme='dark'] .tag-cloud-list a:hover {
+  background: #3b56d6 !important;
+  color: #ffffff !important;
+  border-color: #3b56d6;
+}
+
+/* ---------- 16. 滚动行为与打印 ---------- */
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media print {
+  #nav,
+  #sidebar,
+  #rightside,
+  #aside-content,
+  #toc,
+  #pagination,
+  .relatedPosts,
+  .post-copyright,
+  .post-copyright__type {
+    display: none !important;
+  }
+
+  .layout,
+  #content-inner {
+    display: block !important;
+    width: 100% !important;
+  }
+
+  /* 打印时把链接地址也印出来，纸质稿才能回溯 */
+  #article-container p a[href^='http']::after,
+  #article-container li a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-size: 0.85em;
+    color: #666;
+  }
+}
