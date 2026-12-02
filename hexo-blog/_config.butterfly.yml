@@ -317,13 +317,15 @@ math:
     copy_tex: false
 
 # ---------------- 搜索 ----------------
-# 未安装 hexo-generator-searchdb，保持关闭，避免生成空搜索索引
+# 本地搜索：索引由 hexo-generator-searchdb 生成为 search.xml，
+# 浏览器端用主题自带的 local-search.js 检索，零第三方服务、零账号
 search:
-  use:
-  placeholder:
+  use: local_search
+  placeholder: 搜索文章，回车打开
   algolia_search:
     hitsPerPage: 6
   local_search:
+    # false：首次点开搜索框才拉取索引，不拖慢首屏
     preload: false
     top_n_per_article: 1
     unescape: false
