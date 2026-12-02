@@ -17,6 +17,7 @@ menu:
   文章: /posts/ || fas fa-feather-alt
   归档: /archives/ || fas fa-archive
   标签: /tags/ || fas fa-tags
+  友链: /link/ || fas fa-link
 
 # ---------------- 代码块 ----------------
 code_blocks:

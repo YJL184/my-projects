@@ -1,0 +1,26 @@
+# 友链数据（Butterfly 的 link 页会读取这个文件）
+#
+# 结构说明：
+#   class_name  分组标题（会渲染成 h2）
+#   class_desc  分组说明（可选）
+#   link_list   该分组下的站点列表
+#     name      站点名
+#     link      网址（https）
+#     avatar    头像直链（加载失败会回落到 /img/friend_404.gif）
+#     descr     一句话描述（过长会截断）
+#
+# 新增一个分组就复制 - class_name 那一整段；新增一个友链就复制 link_list 里的一条。
+#
+# 目前还没有友链，先把结构留好。收到第一条申请后，把下面的 link_list 填上即可，
+# 例如：
+#
+#     link_list:
+#       - name: 某某的博客
+#         link: https://example.com/
+#         avatar: https://example.com/avatar.png
+#         descr: 一个写前端笔记的同学
+#
+- class_name: 友链
+  class_desc: 欢迎交换友链，申请方式见下方说明
+  link_list: []
+
