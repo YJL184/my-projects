@@ -17,6 +17,7 @@
 - **一条命令发布**：`hexo g -d` 生成静态文件并推送到 GitHub Pages，无需服务器、无需数据库
 - **明暗双主题跟随系统**：一套 CSS 令牌同时管浅色和深色，切换时无闪白
 - **移动端适配到 390px**：窄屏下侧栏收敛、代码块横向滚动、卡片单列
+- **站内搜索与代码复制**：搜索索引由 hexo-generator-searchdb 自己生成，代码块一键复制，两者都不依赖第三方服务
 - **发文前自动查泄露**：`before_generate` 钩子扫描文章里的密钥、邮箱、手机号、本机路径，命中高危会醒目告警
 - **SEO 基础齐备**：自定义 sitemap、Atom 订阅、robots.txt、Open Graph、结构化数据
 - **无第三方框架**：全站没有一个前端 JS 框架，首屏只有主题自带的少量脚本
@@ -29,7 +30,7 @@
 | 主题 | Butterfly 5.7.2（npm 包安装，无 `themes/` 目录） |
 | 模板 / 样式 | Pug + Stylus + EJS + Marked |
 | 部署 | hexo-deployer-git → GitHub Pages（SSH deploy key） |
-| 辅助插件 | hexo-generator-sitemap、hexo-generator-feed、hexo-wordcount |
+| 辅助插件 | hexo-generator-sitemap、hexo-generator-feed、hexo-wordcount、hexo-generator-searchdb |
 | 访问统计 | 不蒜子（第三方，带"取不到就隐藏"兜底） |
 
 ## 🚀 快速开始
